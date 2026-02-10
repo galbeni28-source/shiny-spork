@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSK Monitor - Stable Mega Edition</title>
+    <style>
+        :root {
+            --bg-color: #f2f2f7;
+            --card-bg: #ffffff;
+            --primary-blue: #007aff;
+            --danger-red: #ff3b30;
+            --success-yellow: #ffcc00;
+        }
+
+        body {
+            font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+            transition: background 0.2s;
+        }
+
+        body.alarm-red { background-color: var(--danger-red) !important; }
+
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        /* Status Header */
+        .status-header {
+            width: 100%;
+            padding: 15px 0;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+        .status-header.finished { background: var(--success-yellow); color: black; }
+
+        .name-input {
+            width: calc(100% - 30px);
+            padding: 12px;
+            border: 1px solid #d1d1d6;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .scroll-area {
+            max-height: 400px;
+            overflow-y: auto;
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 10px;
+            border: 1px solid #e5e5ea;
+            text-align: left;
+        }
+
+        .category-label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #8e8e93;
+            margin: 15px 0 5px 5px;
+            display: block;
+        }
+
+        .app-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            border: 1px solid #efeff4;
+            cursor: pointer;
+        }
+        .app-item.selected { background: #e5f1ff; border-color: var(--primary-blue); }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-yellow { background: var(--success-yellow); color: black; }
+        .btn-red { background: var(--danger-red); color: white; }
+        .btn-gray { background: #8e8e93; color: white; margin-top: 5px; }
+
+        /* Lehrerpult Bereich */
+        .admin-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+    </style>
+</head>
+<body id="mainBody">
+
+<div class="app-container" id="monitorUI">
+    <div id="statusTitle" class="status-header">Monitor aktiv</div>
+
+    <input type="text" class="name-input" placeholder="Dein Vorname">
+
+    <p style="font-size: 13px; color: #3a3a3c;">Was nutzt du gerade? (Mehrfachwahl)</p>
+
+    <div class="scroll-area">
+        <span class="category-label">PLATTFORMEN</span>
+        <div class="app-item" onclick="toggleApp(this)">Mebis</div>
+        <div class="app-item" onclick="toggleApp(this)">Schulmanager</div>
+        <div class="app-item" onclick="toggleApp(this)">Infoternt</div>
+        <div class="app-item" onclick="toggleApp(this)">Fronter / itslearning</div>
+
+        <span class="category-label">LERN-APPS</span>
+        <div class="app-item" onclick="toggleApp(this)">Anton</div>
+        <div class="app-item" onclick="toggleApp(this)">Mathegym</div>
+        <div class="app-item" onclick="toggleApp(this)">Schlaukopf</div>
+        <div class="app-item" onclick="toggleApp(this)">Quizlet</div>
+        <div class="app-item" onclick="toggleApp(this)">Duolingo</div>
+        <div class="app-item" onclick="toggleApp(this)">Kahoot</div>
+        <div class="app-item" onclick="toggleApp(this)">Quizizz</div>
+        <div class="app-item" onclick="toggleApp(this)">LearningApps</div>
+        <div class="app-item" onclick="toggleApp(this)">StudySmarter</div>
+        <div class="app-item" onclick="toggleApp(this)">Scoyo</div>
+        <div class="app-item" onclick="toggleApp(this)">Sofatutor</div>
+
+        <span class="category-label">FACHSPEZIFISCH</span>
+        <div class="app-item" onclick="toggleApp(this)">GeoGebra</div>
+        <div class="app-item" onclick="toggleApp(this)">Phyphox (Physik)</div>
+        <div class="app-item" onclick="toggleApp(this)">Bettermarks</div>
+        <div class="app-item" onclick="toggleApp(this)">Digitale Schulbücher</div>
+        <div class="app-item" onclick="toggleApp(this)">Taschenrechner</div>
+
+        <span class="category-label">OFFICE & RECHERCHE</span>
+        <div class="app-item" onclick="toggleApp(this)">Word / Pages</div>
+        <div class="app-item" onclick="toggleApp(this)">PowerPoint / Keynote</div>
+        <div class="app-item" onclick="toggleApp(this)">Excel / Numbers</div>
+        <div class="app-item" onclick="toggleApp(this)">OneNote</div>
+        <div class="app-item" onclick="toggleApp(this)">Teams</div>
+        <div class="app-item" onclick="toggleApp(this)">Wikipedia</div>
+        <div class="app-item" onclick="toggleApp(this)">DeepL</div>
+        <div class="app-item" onclick="toggleApp(this)">YouTube Erklärvideo</div>
+        
+        <span class="category-label">KREATIV</span>
+        <div class="app-item" onclick="toggleApp(this)">GoodNotes / Notability</div>
+        <div class="app-item" onclick="toggleApp(this)">Canva</div>
+        <div class="app-item" onclick="toggleApp(this)">Procreate</div>
+        <div class="app-item" onclick="toggleApp(this)">GarageBand</div>
+        <div class="app-item" onclick="toggleApp(this)">Book Creator</div>
+    </div>
+
+    <button class="btn btn-yellow" onclick="toggleFinished()">FERTIG (Gelb schalten)</button>
+    <button class="btn btn-red" onclick="leaveLobby()">Lobby verlassen</button>
+
+    <div class="admin-section">
+        <p style="font-size: 14px; font-weight: bold; color: #333;">Lehrerpult</p>
+        <p style="font-size: 12px; color: #666;">Schüler im Monitor: 0</p>
+        <button class="btn btn-gray" onclick="closeLobby()">Lobby schließen</button>
+    </div>
+</div>
+
+<script>
+    const body = document.getElementById('mainBody');
+    const statusTitle = document.getElementById('statusTitle');
+    let isFinished = false;
+
+    // Mehrfachwahl für Apps
+    function toggleApp(el) {
+        el.classList.toggle('selected');
+    }
+
+    // FERTIG-Logik (Gelb)
+    function toggleFinished() {
+        isFinished = !isFinished;
+        if (isFinished) {
+            statusTitle.innerText = "Status: Fertig";
+            statusTitle.classList.add('finished');
+        } else {
+            statusTitle.innerText = "Monitor aktiv";
+            statusTitle.classList.remove('finished');
+        }
+    }
+
+    // APP-WECHSEL-Logik (Rot)
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            body.classList.add('alarm-red');
+        } else {
+            body.classList.remove('alarm-red');
+        }
+    });
+
+    // LEAVE-Logik (Fix)
+    function leaveLobby() {
+        if (confirm("Möchtest du die Lobby verlassen?")) {
+            document.getElementById('monitorUI').innerHTML = "<h2>Lobby verlassen</h2><button class='btn btn-yellow' onclick='location.reload()'>Neu beitreten</button>";
+            body.classList.remove('alarm-red');
+        }
+    }
+
+    // LOBBY SCHLIESSEN (Admin)
+    function closeLobby() {
+        if (confirm("Möchtest du die Lobby für alle schließen?")) {
+            alert("Lobby wird geschlossen...");
+            location.reload();
+        }
+    }
+</script>
+
+</body>
+</html>
